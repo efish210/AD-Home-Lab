@@ -124,7 +124,7 @@ GPO `SEC - Advanced Audit Policy`, linked at the domain root so it applies to DC
 
 **Validation:** generated and confirmed a 4720 (account created), a 4771 on DC01 for a bad password on WS01, and a 4688 with the full command line for `nltest /dclist:ethanlabs.local` run by a standard user.
 
-<!-- ![4688 nltest event](screenshots/4688-nltest.png) -->
+![4688 nltest event](screenshots/4688-nltest.png) 
 
 ### Sysmon
 Sysmon v15 installed on both Windows hosts with the [SwiftOnSecurity sysmon-config](https://github.com/SwiftOnSecurity/sysmon-config).
