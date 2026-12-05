@@ -129,7 +129,7 @@ GPO `SEC - Advanced Audit Policy`, linked at the domain root so it applies to DC
 ### Sysmon
 Sysmon v15 installed on both Windows hosts with the [SwiftOnSecurity sysmon-config](https://github.com/SwiftOnSecurity/sysmon-config).
 
-**4688 compared with Sysmon event 1** for the same `nltest` command: Sysmon added SHA256 and import hashes, `OriginalFileName` (`nltestrk.exe`, which catches renamed binaries), the parent's full command line, and a `ProcessGuid`. The Sysmon DNS event (22) for a later lookup had the same `ProcessGuid` as nltest's parent, which showed that one PowerShell session ran both. Both sources share the logon ID (`0x68568`), so the session can be traced across them.
+**4688 compared with Sysmon event 1** for the same `nltest` command, run in the same logon session: Sysmon added SHA256 and import hashes, `OriginalFileName` (`nltestrk.exe`, which catches renamed binaries), the parent's full command line, and a `ProcessGuid`. The Sysmon DNS event (22) for a later lookup had the same `ProcessGuid` as nltest's parent, which showed that one PowerShell window ran both. Both sources share the logon ID (`0x68568`), so the session can be traced across them.
 
 ![Sysmon event 1 for nltest](screenshots/sysmon-1-nltest.png)
 *Sysmon event 1: `nltest` run by `jdoe`, with hashes, `OriginalFileName`, and the parent PowerShell's `ProcessGuid`.*
