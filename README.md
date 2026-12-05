@@ -59,9 +59,9 @@ Status key: ✅ done · 🔄 in progress · ⏳ planned
 | Security log raised to 512 MB | ✅ | |
 | Sysmon v15 with the SwiftOnSecurity config on DC01 and WS01 | ✅ | |
 | PowerShell Script Block Logging (4104) | ⏳ | |
-| Splunk Enterprise on SPLUNK01, receiving on 9997, `wineventlog` and `sysmon` indexes | 🔄 | |
+| Splunk Enterprise on SPLUNK01, receiving on 9997, `wineventlog` and `sysmon` indexes | 🔄 |  |
 | Splunk Universal Forwarder on DC01 and WS01 | ⏳ | |
-| Splunk Add-ons for Microsoft Windows and Sysmon | ⏳ | |
+| Splunk Add-ons for Microsoft Windows and Sysmon | ✅ | |
 
 ### 3. Detection engineering
 | Detection | Events | Status |
@@ -176,7 +176,7 @@ ad-home-lab/
 | Date | Update |
 |---|---|
 | 2026-11-24 | Built DC01 and the `ethanlabs.local` forest, joined WS01, deployed the audit policy GPO and Sysmon, validated events 4720, 4771, 4688 and Sysmon 1/22. Splunk setup paused: account creation and trial downloads on splunk.com returned server errors (HTTP 500). |
-| 2026-12-04 | Rebuilt SPLUNK01 on Ubuntu Server 24.04, started the Splunk install. |
+| 2026-12-04 | Rebuilt SPLUNK01 on Ubuntu Server 24.04, started the Splunk install. Installed Splunk Enterprise on the SPLUNK01, set up receiving on 9997, created wineventlog and sysmon indexes |
  
 ---
  
