@@ -156,9 +156,6 @@ Real roadblocks hit while building the lab. Each entry covers the symptoms, root
 - Windows audit policy design and event log analysis
 - Sysmon deployment and event correlation (process GUIDs, logon IDs)
 - Linux server administration (Ubuntu Server install, static IP, SSH)
-- *(planned)* Splunk administration, SPL, detection engineering, alerting
-- *(planned)* Adversary simulation and MITRE ATT&CK mapping
-- *(planned)* AD hardening and security assessment with PingCastle
 
 ---
 
