@@ -1,8 +1,8 @@
 # AD-Home-Lab
 Active Directory lab covering domain administration, centralized logging, attack detection, and hardening
 
-> **Status:** Domain built, audit logging and Sysmon deployed. Splunk SIEM install in progress.  
->  **Last updated:** 2026-12-04
+> **Status:** Domain built, audit logging and Sysmon deployed. Splunk SIEM running with DC01 forwarding logs. Next is WS01 forwarder, PowerShell logging, first detections.
+>  **Last updated:** 2026-12-05
 
 ---
 
@@ -26,7 +26,7 @@ Each step will be documented here, including the obstacles encountered along the
 |---|---|---|---|---|
 | **DC01** | Windows Server 2016 | 10.1.1.10 | Domain controller and DNS for `ethanlabs.local` | ✅ Running |
 | **WS01** | Windows 10 Pro | 10.1.1.20 | Domain-joined workstation (user `jdoe`) | ✅ Running |
-| **SPLUNK01** | Ubuntu Server 24.04 LTS | 10.1.1.30 | Splunk Enterprise (SIEM) | 🔄 In progress |
+| **SPLUNK01** | Ubuntu Server 24.04 LTS | 10.1.1.30 | Splunk Enterprise (SIEM) | ✅ Running |
 | **Kali** | Kali Linux | 10.1.1.50 | Attacker | ⏳ Planned |
 
 - **Hypervisor:** VirtualBox on a 48 GB RAM host
@@ -59,8 +59,8 @@ Status key: ✅ done · 🔄 in progress · ⏳ planned
 | Security log raised to 512 MB | ✅ | |
 | Sysmon v15 with the SwiftOnSecurity config on DC01 and WS01 | ✅ | |
 | PowerShell Script Block Logging (4104) | ⏳ | |
-| Splunk Enterprise on SPLUNK01, receiving on 9997, `wineventlog` and `sysmon` indexes | 🔄 |  |
-| Splunk Universal Forwarder on DC01 and WS01 | ⏳ | |
+| Splunk Enterprise on SPLUNK01, receiving on 9997, `wineventlog` and `sysmon` indexes | ✅ | Working pipeline DC01 -> forwarder -> SPLUNK01 -> Sysmon add-on |
+| Splunk Universal Forwarder on DC01 and WS01 | 🔄 | DC01 done, WS01 next|
 | Splunk Add-ons for Microsoft Windows and Sysmon | ✅ | |
 
 ### 3. Detection engineering
@@ -156,7 +156,9 @@ Real roadblocks hit while building the lab. Each entry covers the symptoms, root
 - Windows audit policy design and event log analysis
 - Sysmon deployment and event correlation (process GUIDs, logon IDs)
 - Linux server administration (Ubuntu Server install, static IP, SSH)
-
+- Splunk administration (receiving, indexes, add-ons, Universal Forwarder deployment)
+- PowerShell scripting (reusable event-parsing functions with comment-based help)
+  
 ---
 
 ## Repository structure
@@ -176,7 +178,7 @@ ad-home-lab/
 | Date | Update |
 |---|---|
 | 2026-11-24 | Built DC01 and the `ethanlabs.local` forest, joined WS01, deployed the audit policy GPO and Sysmon, validated events 4720, 4771, 4688 and Sysmon 1/22. Splunk setup paused: account creation and trial downloads on splunk.com returned server errors (HTTP 500). |
-| 2026-12-04 | Rebuilt SPLUNK01 on Ubuntu Server 24.04, started the Splunk install. Installed Splunk Enterprise on the SPLUNK01, set up receiving on 9997, created wineventlog and sysmon indexes |
+| 2026-12-04 | Rebuilt SPLUNK01 on Ubuntu Server 24.04, started the Splunk install. Installed Splunk Enterprise on the SPLUNK01, set up receiving on 9997, created wineventlog and sysmon indexes, deployed the Universal Forwarder on DC01 and confirmed Security and Sysmon events in Splunk. |
  
 ---
  
