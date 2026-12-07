@@ -1,8 +1,8 @@
 # AD-Home-Lab
 Active Directory lab covering domain administration, centralized logging, attack detection, and hardening
 
-> **Status:** Domain built, audit logging and Sysmon deployed. Splunk SIEM running with DC01 forwarding logs. Next is WS01 forwarder, PowerShell logging, first detections.
->  **Last updated:** 2026-12-05
+> **Status:** Domain built, audit logging and Sysmon deployed. Splunk SIEM running with DC01 & WS01 forwarding logs. Working through first detections.
+>  **Last updated:** 2026-12-07
 
 ---
 
