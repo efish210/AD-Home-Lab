@@ -2,7 +2,7 @@
 Active Directory lab covering domain administration, centralized logging, attack detection, and hardening
 
 > **Status:** Domain built, audit logging and Sysmon deployed. Splunk SIEM running with DC01 & WS01 forwarding logs. Working through first detections.
->  **Last updated:** 2026-12-07
+>  **Last updated:** 2026-12-14
 
 ---
 
@@ -60,13 +60,13 @@ Status key: ✅ done · 🔄 in progress · ⏳ planned
 | Sysmon v15 with the SwiftOnSecurity config on DC01 and WS01 | ✅ | |
 | PowerShell Script Block Logging (4104) | ⏳ | |
 | Splunk Enterprise on SPLUNK01, receiving on 9997, `wineventlog` and `sysmon` indexes | ✅ | Working pipeline DC01 -> forwarder -> SPLUNK01 -> Sysmon add-on |
-| Splunk Universal Forwarder on DC01 and WS01 | ✅ | DC01 & WS01 done|
+| Splunk Universal Forwarder on DC01 and WS01 | ✅ | DC01 & WS01 done |
 | Splunk Add-ons for Microsoft Windows and Sysmon | ✅ | |
 
 ### 3. Detection engineering
 | Detection | Events | Status |
 |---|---|---|
-| Failed logons and brute force | 4625, 4771 | ⏳ |
+| Failed logons and brute force | 4625, 4771 | 🔄 |
 | Account lockout | 4740 | ⏳ |
 | New account created | 4720 | ⏳ |
 | User added to a privileged group | 4728, 4732 | ⏳ |
@@ -161,7 +161,7 @@ Real roadblocks hit while building the lab. Each entry covers the symptoms, root
   
 ---
 
-## Repository structure
+## Repository structure (planned)
 ```
 ad-home-lab/
 ├── README.md               ← this file: plan, progress, results
@@ -178,8 +178,8 @@ ad-home-lab/
 | Date | Update |
 |---|---|
 | 2026-11-24 | Built DC01 and the `ethanlabs.local` forest, joined WS01, deployed the audit policy GPO and Sysmon, validated events 4720, 4771, 4688 and Sysmon 1/22. Splunk setup paused: account creation and trial downloads on splunk.com returned server errors (HTTP 500). |
-| 2026-12-04 | Rebuilt SPLUNK01 on Ubuntu Server 24.04, started the Splunk install. Installed Splunk Enterprise on the SPLUNK01, set up receiving on 9997, created wineventlog and sysmon indexes, deployed the Universal Forwarder on DC01 and confirmed Security and Sysmon events in Splunk. |
- 
+| 2026-12-04 | Rebuilt SPLUNK01 on Ubuntu Server 24.04, installed Splunk Enterprise, set up receiving on 9997, created wineventlog and sysmon indexes, deployed the Universal Forwarder on both DC01 and WS01 and confirmed Security and Sysmon events in Splunk. |
+
 ---
  
 > **Disclaimer:** all attack techniques are run only inside this isolated lab, against systems I own.
