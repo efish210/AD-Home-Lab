@@ -60,7 +60,7 @@ Status key: ✅ done · 🔄 in progress · ⏳ planned
 | Sysmon v15 with the SwiftOnSecurity config on DC01 and WS01 | ✅ | |
 | PowerShell Script Block Logging (4104) | ⏳ | |
 | Splunk Enterprise on SPLUNK01, receiving on 9997, `wineventlog` and `sysmon` indexes | ✅ | Working pipeline DC01 -> forwarder -> SPLUNK01 -> Sysmon add-on |
-| Splunk Universal Forwarder on DC01 and WS01 | 🔄 | DC01 done, WS01 next|
+| Splunk Universal Forwarder on DC01 and WS01 | ✅ | DC01 & WS01 done|
 | Splunk Add-ons for Microsoft Windows and Sysmon | ✅ | |
 
 ### 3. Detection engineering
